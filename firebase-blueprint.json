@@ -1,0 +1,62 @@
+{
+  "databaseId": "ai-studio-7b9845cb-5932-48df-8fac-c2dd0b1b324d",
+  "projectId": "grounded-intelligence-9mn89",
+  "bootstrapAdminEmail": "tutorial.cs4@gmail.com",
+  "collections": [
+    {
+      "name": "admins",
+      "description": "Explicit admin UID membership records managed by bootstrap admin",
+      "access": "admin-only list/write, owner get"
+    },
+    {
+      "name": "users",
+      "description": "Customer and admin profile metadata and subscription state (no private RAB documents)",
+      "access": "owner read & safe profile fields update, admin full control"
+    },
+    {
+      "name": "subscription_plans",
+      "description": "Configurable SaaS pricing plans",
+      "access": "public read, admin write"
+    },
+    {
+      "name": "transactions",
+      "description": "Tripay invoice and payment status records",
+      "access": "owner read & pending create, admin manage"
+    },
+    {
+      "name": "materials",
+      "description": "Central master material reference catalog",
+      "access": "authenticated read, admin write"
+    },
+    {
+      "name": "labor",
+      "description": "Central master labor daily wage catalog",
+      "access": "authenticated read, admin write"
+    },
+    {
+      "name": "equipment",
+      "description": "Central master equipment rental catalog",
+      "access": "authenticated read, admin write"
+    },
+    {
+      "name": "ahsp",
+      "description": "Central master AHSP coefficient analysis records",
+      "access": "authenticated read, admin write"
+    },
+    {
+      "name": "project_categories",
+      "description": "Project category taxonomy",
+      "access": "authenticated read, admin write"
+    },
+    {
+      "name": "project_templates",
+      "description": "Dimension-based work breakdown templates",
+      "access": "authenticated read, admin write"
+    },
+    {
+      "name": "settings",
+      "description": "Non-secret site, SEO, RAB defaults, system, and public Tripay preferences",
+      "access": "public read for site/seo/tripay_public, admin write"
+    }
+  ]
+}
