@@ -7,7 +7,6 @@ import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { fetchTripayStatus, type TripayStatusResponse } from '../../services/apiService';
 import { getSettingDoc, saveSettingDoc } from '../../services/cloudService';
 
-const CHANNEL_OPTIONS = ['BRIVA', 'BNIVA', 'MANDIRIVA', 'BCAVA', 'QRIS', 'QRISC', 'ALFAMART', 'INDOMARET', 'OVO', 'DANA'];
 const DEFAULT_CALLBACK_URL = 'https://rab.sapalewa.id/api/tripay/callback';
 const DEFAULT_RETURN_URL = 'https://rab.sapalewa.id/app/langganan';
 
@@ -36,18 +35,6 @@ export function AdminTripaySettings() {
     fetchTripayStatus().then(setServerStatus).catch(() => undefined);
     getSettingDoc('tripay_public', DEFAULT_TRIPAY_PUBLIC_SETTINGS).then(setConfig);
   }, []);
-
-  const toggleChannel = (code: string) => {
-    setConfig((prev) => {
-      const exists = prev.enabledChannels.includes(code);
-      return {
-        ...prev,
-        enabledChannels: exists
-          ? prev.enabledChannels.filter((c) => c !== code)
-          : [...prev.enabledChannels, code],
-      };
-    });
-  };
 
   const handleSave = async () => {
     setSaving(true);
@@ -145,7 +132,7 @@ export function AdminTripaySettings() {
         <div className="bg-white border border-[#E5E7EB] rounded-xl p-6 space-y-4 text-xs">
           <div className="flex items-center gap-2 pb-3 border-b border-[#E5E7EB]">
             <Shield className="w-4 h-4 text-[#202124]" />
-            <h2 className="text-sm font-bold text-[#202124]">Preferensi Publik &amp; Kanal Pembayaran</h2>
+            <h2 className="text-sm font-bold text-[#202124]">Preferensi Publik Tripay</h2>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
@@ -169,25 +156,6 @@ export function AdminTripaySettings() {
                 className="mt-1 w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm font-mono"
               />
             </label>
-          </div>
-
-          <div>
-            <div className="font-semibold mb-2">Kanal Pembayaran yang Ditawarkan</div>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {CHANNEL_OPTIONS.map((ch) => (
-                <label
-                  key={ch}
-                  className="flex items-center gap-2 px-3 py-2 border border-[#E5E7EB] rounded-lg cursor-pointer hover:bg-[#F4F5F6]"
-                >
-                  <input
-                    type="checkbox"
-                    checked={config.enabledChannels.includes(ch)}
-                    onChange={() => toggleChannel(ch)}
-                  />
-                  <span className="font-mono text-[11px]">{ch}</span>
-                </label>
-              ))}
-            </div>
           </div>
 
           <label className="block">
