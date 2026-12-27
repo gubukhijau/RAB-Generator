@@ -25,8 +25,10 @@ function getTripayConfig() {
   const privateKey = (process.env.TRIPAY_PRIVATE_KEY || '').trim();
   const mode: 'sandbox' | 'production' =
     process.env.TRIPAY_MODE === 'production' ? 'production' : 'sandbox';
-  const callbackUrl = (process.env.TRIPAY_CALLBACK_URL || '').trim();
-  const returnUrl = (process.env.TRIPAY_RETURN_URL || '').trim();
+  const callbackUrl =
+    (process.env.TRIPAY_CALLBACK_URL || '').trim() || 'https://rab.sapalewa.id/api/tripay/callback';
+  const returnUrl =
+    (process.env.TRIPAY_RETURN_URL || '').trim() || 'https://rab.sapalewa.id/app/langganan';
   const baseUrl =
     mode === 'production'
       ? 'https://tripay.co.id/api'
