@@ -93,7 +93,7 @@ export function AdminTripaySettings() {
                 <div>TRIPAY_MERCHANT_CODE: {serverStatus?.merchantCodeConfigured ? 'Set' : 'Belum diisi'}</div>
                 <div>TRIPAY_API_KEY: {serverStatus?.apiKeyConfigured ? 'Set' : 'Belum diisi'}</div>
                 <div>TRIPAY_PRIVATE_KEY: {serverStatus?.privateKeyConfigured ? 'Set' : 'Belum diisi'}</div>
-                <div>TRIPAY_MODE: {serverStatus?.mode || 'sandbox'}</div>
+                <div>TRIPAY_MODE: {serverStatus?.mode || 'production'}</div>
               </div>
             </div>
           </div>

@@ -11,7 +11,7 @@ export default async function handler(_req: IncomingMessage, res: ServerResponse
   const apiKey = (process.env.TRIPAY_API_KEY || '').trim();
   const privateKey = (process.env.TRIPAY_PRIVATE_KEY || '').trim();
   const mode: 'sandbox' | 'production' =
-    process.env.TRIPAY_MODE === 'production' ? 'production' : 'sandbox';
+    process.env.TRIPAY_MODE === 'sandbox' ? 'sandbox' : 'production';
   const baseUrl =
     mode === 'production'
       ? 'https://tripay.co.id/api'

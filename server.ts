@@ -24,7 +24,7 @@ function getTripayConfig() {
   const apiKey = (process.env.TRIPAY_API_KEY || '').trim();
   const privateKey = (process.env.TRIPAY_PRIVATE_KEY || '').trim();
   const mode: 'sandbox' | 'production' =
-    process.env.TRIPAY_MODE === 'production' ? 'production' : 'sandbox';
+    process.env.TRIPAY_MODE === 'sandbox' ? 'sandbox' : 'production';
   const callbackUrl =
     (process.env.TRIPAY_CALLBACK_URL || '').trim() || 'https://rab.sapalewa.id/api/tripay/callback';
   const returnUrl =

@@ -47,7 +47,7 @@ export const DEFAULT_SYSTEM_SETTINGS = {
 };
 
 export const DEFAULT_TRIPAY_PUBLIC_SETTINGS = {
-  mode: 'sandbox' as 'sandbox' | 'production',
+  mode: 'production' as 'sandbox' | 'production',
   merchantCodeDisplay: '',
   enabledChannels: ['BRIVA', 'BNIVA', 'MANDIRIVA', 'QRIS', 'ALFAMART', 'INDOMARET'],
   instructionsNote: 'Kredensial API Key & Private Key dikelola hanya melalui environment variable server.',

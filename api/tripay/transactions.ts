@@ -47,7 +47,7 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   const apiKey = (process.env.TRIPAY_API_KEY || '').trim();
   const privateKey = (process.env.TRIPAY_PRIVATE_KEY || '').trim();
   const mode: 'sandbox' | 'production' =
-    process.env.TRIPAY_MODE === 'production' ? 'production' : 'sandbox';
+    process.env.TRIPAY_MODE === 'sandbox' ? 'sandbox' : 'production';
   const callbackUrl = (process.env.TRIPAY_CALLBACK_URL || '').trim() || DEFAULT_CALLBACK_URL;
   const returnUrl = (process.env.TRIPAY_RETURN_URL || '').trim() || DEFAULT_RETURN_URL;
   const baseUrl =
