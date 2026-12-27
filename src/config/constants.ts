@@ -1,10 +1,10 @@
 export const BOOTSTRAP_ADMIN_EMAIL = 'tutorial.cs4@gmail.com';
-export const APP_NAME = 'RAB GENERATOR';
+export const APP_NAME = 'RAB SAPALEWA';
 export const APP_VERSION = '1.0.0';
 export const BACKUP_SCHEMA_VERSION = '1.0';
 
 export const DEFAULT_SITE_SETTINGS = {
-  appName: 'RAB GENERATOR',
+  appName: 'RAB SAPALEWA',
   companyName: 'Sapa RAB Pro Indonesia',
   tagline: 'Perencanaan Anggaran Biaya Presisi & Terukur',
   logoUrl: '',
@@ -16,7 +16,7 @@ export const DEFAULT_SITE_SETTINGS = {
 };
 
 export const DEFAULT_SEO_SETTINGS = {
-  metaTitle: 'RAB GENERATOR — Smart Budget Planning SaaS',
+  metaTitle: 'RAB SAPALEWA — Smart Budget Planning SaaS',
   metaDescription:
     'Buat Rencana Anggaran Biaya (RAB) otomatis berbasis dimensi proyek, spesifikasi bangunan, dan database AHSP. Simpan offline dan ekspor ke PDF atau ExcelJS.',
   keywords: 'RAB, Rencana Anggaran Biaya, AHSP, kalkulator konstruksi, estimator bangunan, SaaS',

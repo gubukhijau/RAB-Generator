@@ -28,7 +28,7 @@ import { LandingPage } from './pages/public/LandingPage';
 function LoadingScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-white text-sm text-[#5F6368]">
-      Memuat sesi RAB GENERATOR...
+      Memuat sesi RAB SAPALEWA...
     </div>
   );
 }

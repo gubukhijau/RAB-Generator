@@ -69,7 +69,7 @@ export function LandingPage() {
               <Calculator className="w-4 h-4" />
             </div>
             <span className="font-bold text-sm tracking-tight text-[#202124] whitespace-nowrap">
-              RAB GENERATOR
+              RAB SAPALEWA
             </span>
           </Link>
 
@@ -359,7 +359,7 @@ export function LandingPage() {
       {/* Footer */}
       <footer className="bg-white border-t border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5F6368]">
-          <div className="font-semibold text-[#202124]">RAB GENERATOR · Sapa RAB Pro</div>
+          <div className="font-semibold text-[#202124]">RAB SAPALEWA</div>
           <div>Perhitungan berbasis database pengguna. Verifikasi gambar kerja &amp; harga lokal sebelum pelaksanaan.</div>
         </div>
       </footer>

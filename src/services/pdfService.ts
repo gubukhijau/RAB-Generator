@@ -62,7 +62,7 @@ export function buildRabPdfDocument(
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
   doc.setTextColor(32, 33, 36);
-  doc.text(options.companyName || 'RAB GENERATOR', marginX, 20);
+  doc.text(options.companyName || 'RAB SAPALEWA', marginX, 20);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.setTextColor(95, 99, 104);
@@ -210,7 +210,7 @@ export function buildRabPdfDocument(
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(120, 124, 130);
-    doc.text(`RAB GENERATOR · ${rab.documentNumber || '-'} · Halaman ${p} dari ${totalPages}`, pageW / 2, pageH - 7, { align: 'center' });
+    doc.text(`RAB SAPALEWA · ${rab.documentNumber || '-'} · Halaman ${p} dari ${totalPages}`, pageW / 2, pageH - 7, { align: 'center' });
   }
   return doc;
 }

@@ -112,7 +112,7 @@ export function DashboardLayout({ mode, title, breadcrumb, actions, children }: 
           </div>
           <div className="min-w-0">
             <div className="text-sm font-bold text-[#202124] tracking-tight leading-none truncate">
-              RAB GENERATOR
+              RAB SAPALEWA
             </div>
             <div className="text-[11px] text-[#5F6368] mt-0.5 truncate">
               {mode === 'admin' ? 'Panel Admin' : 'Workspace Pelanggan'}

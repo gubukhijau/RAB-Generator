@@ -42,7 +42,7 @@ export function AuthPage() {
           <div className="w-8 h-8 rounded-lg bg-[#B9F34A] flex items-center justify-center">
             <Calculator className="w-4 h-4" />
           </div>
-          <span>RAB GENERATOR</span>
+          <span>RAB SAPALEWA</span>
         </Link>
         <Link to="/">
           <Button variant="ghost" size="sm">
@@ -59,7 +59,7 @@ export function AuthPage() {
               Masuk ke Workspace
             </h1>
             <p className="text-xs text-[#5F6368] leading-relaxed">
-              Gunakan akun Google Anda untuk mengakses panel Pelanggan atau Admin RAB GENERATOR. Akun baru otomatis mendapatkan akses Free Trial 14 hari.
+              Gunakan akun Google Anda untuk mengakses panel Pelanggan atau Admin RAB SAPALEWA. Akun baru otomatis mendapatkan akses Free Trial 14 hari.
             </p>
           </div>
 

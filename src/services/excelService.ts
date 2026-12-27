@@ -192,7 +192,7 @@ export async function exportRabToExcel(
   rab: RabDocument,
   groups: RabGroup[],
   items: RabItem[],
-  companyName = 'RAB GENERATOR'
+  companyName = 'RAB SAPALEWA'
 ): Promise<void> {
   const wb = new ExcelJS.Workbook();
   wb.creator = companyName;
