@@ -9,7 +9,7 @@ const createTxSchema = z.object({
   planId: z.string().min(1).max(128),
   planName: z.string().min(1).max(120),
   amount: z.number().int().positive().max(1_000_000_000),
-  method: z.string().min(2).max(40),
+  method: z.string().min(2).max(40).optional(),
   customerName: z.string().min(1).max(120),
   customerEmail: z.string().email().max(160),
   customerPhone: z.string().max(40).optional(),
@@ -79,13 +79,35 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   }
 
   const data = parsed.data;
+  let method = (data.method || '').trim();
+  if (!method) {
+    try {
+      const chRes = await fetch(`${baseUrl}/merchant/payment-channel`, {
+        headers: { Authorization: `Bearer ${apiKey}` },
+      });
+      const chJson = (await chRes.json()) as {
+        success?: boolean;
+        data?: { code?: string; active?: boolean }[];
+      };
+      const activeChannel = chJson.data?.find((c) => c.active !== false && c.code);
+      if (activeChannel?.code) {
+        method = activeChannel.code;
+      }
+    } catch {
+      // Fall back to configured default channel below
+    }
+  }
+  if (!method) {
+    method = (process.env.TRIPAY_DEFAULT_METHOD || 'QRIS').trim();
+  }
+
   const signature = crypto
     .createHmac('sha256', privateKey)
     .update(`${merchantCode}${data.merchantRef}${data.amount}`)
     .digest('hex');
 
   const body = {
-    method: data.method,
+    method,
     merchant_ref: data.merchantRef,
     amount: data.amount,
     customer_name: data.customerName,

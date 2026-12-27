@@ -42,7 +42,7 @@ export async function createTripayTransactionApi(payload: {
   planId: string;
   planName: string;
   amount: number;
-  method: string;
+  method?: string;
   customerName: string;
   customerEmail: string;
   customerPhone?: string;

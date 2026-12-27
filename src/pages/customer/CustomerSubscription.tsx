@@ -9,9 +9,7 @@ import { getReferencePlans } from '../../database/seedCentralData';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import {
   createTripayTransactionApi,
-  fetchTripayChannels,
   fetchTripayStatus,
-  type TripayChannel,
   type TripayStatusResponse,
 } from '../../services/apiService';
 import {
@@ -29,10 +27,8 @@ export function CustomerSubscription() {
   const [plans, setPlans] = useState<SubscriptionPlan[]>(getReferencePlans());
   const [txs, setTxs] = useState<PaymentTransaction[]>([]);
   const [tripayStatus, setTripayStatus] = useState<TripayStatusResponse | null>(null);
-  const [channels, setChannels] = useState<TripayChannel[]>([]);
 
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlan | null>(null);
-  const [selectedMethod, setSelectedMethod] = useState('BRIVA');
   const [creating, setCreating] = useState(false);
 
   useEffect(() => {
@@ -48,14 +44,6 @@ export function CustomerSubscription() {
     }
 
     fetchTripayStatus().then(setTripayStatus).catch(() => undefined);
-    fetchTripayChannels()
-      .then((r) => {
-        if (r.channels?.length) {
-          setChannels(r.channels);
-          setSelectedMethod(r.channels[0].code);
-        }
-      })
-      .catch(() => undefined);
   }, [uid]);
 
   const handleCheckout = async () => {
@@ -78,12 +66,14 @@ export function CustomerSubscription() {
         planId: selectedPlan.id,
         planName: selectedPlan.name,
         amount,
-        method: selectedMethod,
         customerName: profile?.displayName || firebaseUser.displayName || 'Pelanggan',
         customerEmail: firebaseUser.email || '',
         customerPhone: profile?.phone || '08000000000',
         merchantRef,
       });
+
+      const checkoutUrl = String(apiRes.data?.checkout_url || '');
+      const resolvedMethod = String(apiRes.data?.payment_method || '');
 
       const txRecord: PaymentTransaction = {
         id: generateId('tx'),
@@ -93,18 +83,40 @@ export function CustomerSubscription() {
         planName: selectedPlan.name,
         amount,
         currency: 'IDR',
-        paymentMethod: selectedMethod,
+        paymentMethod: resolvedMethod,
         merchantRef,
         tripayReference: String(apiRes.data?.reference || ''),
-        checkoutUrl: String(apiRes.data?.checkout_url || ''),
+        checkoutUrl,
         status: 'pending',
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };
       await createPendingTransaction(txRecord);
       setTxs((prev) => [txRecord, ...prev]);
-      notify('Tagihan Tripay berhasil dibuat. Selesaikan pembayaran sesuai instruksi.', 'success');
       setSelectedPlan(null);
+
+      // Direct redirect to Tripay hosted checkout page (allowlist HTTPS tripay.co.id only)
+      let safeCheckoutUrl: string | null = null;
+      if (checkoutUrl) {
+        try {
+          const parsed = new URL(checkoutUrl);
+          if (
+            parsed.protocol === 'https:' &&
+            (parsed.hostname === 'tripay.co.id' || parsed.hostname.endsWith('.tripay.co.id'))
+          ) {
+            safeCheckoutUrl = parsed.toString();
+          }
+        } catch {
+          safeCheckoutUrl = null;
+        }
+      }
+
+      if (safeCheckoutUrl) {
+        notify('Mengalihkan ke halaman pembayaran Tripay...', 'success');
+        window.location.assign(safeCheckoutUrl);
+      } else {
+        notify('Tagihan Tripay berhasil dibuat. Selesaikan pembayaran sesuai instruksi.', 'success');
+      }
     } catch (err) {
       notify(err instanceof Error ? err.message : 'Gagal membuat transaksi.', 'error');
     } finally {
@@ -187,21 +199,47 @@ export function CustomerSubscription() {
                 <th className="text-right px-4 py-2.5 font-semibold">Nominal</th>
                 <th className="text-left px-4 py-2.5 font-semibold">Status</th>
                 <th className="text-left px-4 py-2.5 font-semibold">Tanggal</th>
+                <th className="text-right px-4 py-2.5 font-semibold">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E7EB]">
-              {txs.map((t) => (
-                <tr key={t.id}>
-                  <td className="px-4 py-3 font-mono">{t.merchantRef}</td>
-                  <td className="px-4 py-3">{t.planName}</td>
-                  <td className="px-4 py-3 font-mono">{t.paymentMethod || '-'}</td>
-                  <td className="px-4 py-3 text-right font-mono tabular-nums">{formatIDR(t.amount)}</td>
-                  <td className="px-4 py-3 font-semibold uppercase">{t.status}</td>
-                  <td className="px-4 py-3 text-[#5F6368]">{formatDateID(t.createdAt)}</td>
-                </tr>
-              ))}
+              {txs.map((t) => {
+                let payHref: string | null = null;
+                if (t.status === 'pending' && t.checkoutUrl) {
+                  try {
+                    const u = new URL(t.checkoutUrl);
+                    if (u.protocol === 'https:' && (u.hostname === 'tripay.co.id' || u.hostname.endsWith('.tripay.co.id'))) {
+                      payHref = u.toString();
+                    }
+                  } catch {
+                    payHref = null;
+                  }
+                }
+                return (
+                  <tr key={t.id}>
+                    <td className="px-4 py-3 font-mono">{t.merchantRef}</td>
+                    <td className="px-4 py-3">{t.planName}</td>
+                    <td className="px-4 py-3 font-mono">{t.paymentMethod || '-'}</td>
+                    <td className="px-4 py-3 text-right font-mono tabular-nums">{formatIDR(t.amount)}</td>
+                    <td className="px-4 py-3 font-semibold uppercase">{t.status}</td>
+                    <td className="px-4 py-3 text-[#5F6368]">{formatDateID(t.createdAt)}</td>
+                    <td className="px-4 py-3 text-right">
+                      {payHref ? (
+                        <a
+                          href={payHref}
+                          className="text-xs font-semibold text-[#202124] underline hover:no-underline"
+                        >
+                          Bayar
+                        </a>
+                      ) : (
+                        <span className="text-[#9CA3AF]">-</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
               {txs.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-8 text-center text-[#5F6368]">Belum ada riwayat transaksi.</td></tr>
+                <tr><td colSpan={7} className="px-4 py-8 text-center text-[#5F6368]">Belum ada riwayat transaksi.</td></tr>
               )}
             </tbody>
           </table>
@@ -222,18 +260,9 @@ export function CustomerSubscription() {
               </span>
             </div>
 
-            <label className="block">
-              <span className="font-semibold">Metode Pembayaran (Tripay)</span>
-              <select
-                value={selectedMethod}
-                onChange={(e) => setSelectedMethod(e.target.value)}
-                className="mt-1 w-full px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm"
-              >
-                {channels.length > 0
-                  ? channels.map((c) => <option key={c.code} value={c.code}>{c.name} ({c.code})</option>)
-                  : ['BRIVA', 'BNIVA', 'MANDIRIVA', 'QRIS'].map((c) => <option key={c} value={c}>{c}</option>)}
-              </select>
-            </label>
+            <p className="text-[#5F6368] leading-relaxed">
+              Setelah menekan tombol di bawah, Anda akan diarahkan langsung ke halaman pembayaran resmi <strong>Tripay</strong>.
+            </p>
 
             {!tripayStatus?.configured && (
               <p className="text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] p-3 rounded-lg">
@@ -244,7 +273,7 @@ export function CustomerSubscription() {
             <div className="flex justify-end gap-2 pt-3 border-t border-[#E5E7EB]">
               <Button variant="secondary" onClick={() => setSelectedPlan(null)}>Batal</Button>
               <Button variant="primary" onClick={handleCheckout} disabled={creating}>
-                {creating ? 'Memproses...' : 'Buat Transaksi Tripay'}
+                {creating ? 'Mengalihkan...' : 'Lanjut Pembayaran'}
               </Button>
             </div>
           </div>
